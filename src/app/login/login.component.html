@@ -1,57 +1,68 @@
-<section class="mx-auto max-w-sm px-4 py-16 sm:px-6">
-  <h1>{{ mode() === 'login' ? 'Вход' : 'Регистрация' }}</h1>
+<div class="auth-page">
+  <section class="left-side">
+    <div class="heading">
+      <h1 class="title">{{ mode() === 'login' ? 'Вход' : 'Регистрация' }}</h1>
+      <p class="subtitle">Рады{{ mode() === 'register' ? '' : ' снова' }} тебя видеть!</p>
+    </div>
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="validation-section">
+          <tui-textfield>
+          <label tuiLabel>Email</label>
+          <input tuiInput type="email" formControlName="email" placeholder="Введите email" autocomplete="email" />
+        </tui-textfield>
 
-  <form [formGroup]="form" (ngSubmit)="submit()">
-      <tui-textfield>
-        <label tuiLabel>Email</label>
-        <input tuiInput
-          type="email"
-          formControlName="email"
-          placeholder="Введите email"
-          autocomplete="email"
-        />
-      </tui-textfield>
-
-      @if (emailControl.invalid && emailControl.touched) {
-        @if (emailControl.hasError('required')) {
-          <p>Введите email</p>
-      }
-
-      @if (emailControl.hasError('email')) {
-          <p>Неверный формат email</p>
+        @if (emailControl.invalid && emailControl.touched) {
+          @if (emailControl.hasError('required')) {
+            <p class="validation-error">Введите email</p>
+          }
+          @if (emailControl.hasError('email')) {
+          <p class="validation-error">Неверный формат email</p>
+          }
         }
+      </div>
+
+      <div class="validation-section">
+        <tui-textfield>
+          <label tuiLabel>Пароль</label>
+          <input tuiInput type="password" formControlName="password" placeholder="Введите пароль"
+            [autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'" />
+          <tui-icon tuiPassword />
+        </tui-textfield>
+
+        @if (passwordControl.invalid && passwordControl.touched) {
+          @if (passwordControl.hasError('required')) {
+            <p class="validation-error">Введите пароль</p>
+          }
+          @if (passwordControl.hasError('minlength')) {
+            <p class="validation-error">Минимум 6 символов</p>
+          }
+        }
+      </div>
+
+      @if (error()) {
+        <p role="alert" class="validation-error">{{ error() }}</p>
       }
 
-    <tui-textfield>
-      <label tuiLabel>Пароль</label>
-      <input tuiInput
-        type="password"
-        formControlName="password"
-        placeholder="Введите пароль"
-        [autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
-      />
-      <tui-icon tuiPassword />
-    </tui-textfield>
+      <button tuiButton class="submit-button" size="m" type="submit" [disabled]="loading()">
+        {{ submitLabel() }}
+      </button>
 
-    @if (passwordControl.invalid && passwordControl.touched) {
-      @if (passwordControl.hasError('required')) {
-        <p>Введите пароль</p>
-      }
-      @if (passwordControl.hasError('minlength')) {
-        <p>Минимум 6 символов</p>
-      }
-    }
+      <p class="auth-switch">
+        {{ mode() === 'register' ? 'Уже есть аккаунт?' : 'Нет аккаунта?' }}
+        <button tuiButton class="change-auth" size="s" appearance="flat" type="button" (click)="toggleMode()">
+          {{ mode() === 'register' ? 'Войти' : 'Регистрация' }}
+        </button>
+      </p>
+    </form>
+  </section>
 
-    @if (error()) {
-      <p role="alert">{{ error() }}</p>
-    }
-
-    <button tuiButton size="m" type="submit" [disabled]="loading()">
-      {{ submitLabel() }}
-    </button>
-
-    <button tuiButton size="s" appearance="flat" type="button" (click)="toggleMode()">
-      {{ mode() === 'register' ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Регистрация' }}
-    </button>
-  </form>
-</section>
+  <section class="right-side">
+    <div class="text">
+      <p class="subtitle">MoodTrack</p>
+      <div class="description">
+        <h2 class="addon-title">Замечай <br> свои эмоции</h2>
+        <p class="subtitle">Веди дневник настроения, <br> отслеживай изменения <br> и заботься о себе.</p>
+      </div>
+    </div>
+  </section>
+</div>
