@@ -1,29 +1,56 @@
 <section class="mx-auto max-w-sm px-4 py-16 sm:px-6">
   <h1>{{ mode() === 'login' ? 'Вход' : 'Регистрация' }}</h1>
 
-  <form #form="ngForm" class="mt-6 flex flex-col gap-4" (ngSubmit)="submit($event)">
-    <tui-textfield>
-      <label tuiLabel>Email</label>
-      <input tuiInput name="email" required [ngModel]="email()" (ngModelChange)="email.set($event)"
-        placeholder="Введите email" />
-    </tui-textfield>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+      <tui-textfield>
+        <label tuiLabel>Email</label>
+        <input tuiInput
+          type="email"
+          formControlName="email"
+          placeholder="Введите email"
+          autocomplete="email"
+        />
+      </tui-textfield>
+
+      @if (emailControl.invalid && emailControl.touched) {
+        @if (emailControl.hasError('required')) {
+          <p>Введите email</p>
+      }
+
+      @if (emailControl.hasError('email')) {
+          <p>Неверный формат email</p>
+        }
+      }
 
     <tui-textfield>
       <label tuiLabel>Пароль</label>
-      <input tuiInput type="password" name="password" required [ngModel]="password()"
-        (ngModelChange)="password.set($event)" placeholder="Введите пароль" />
+      <input tuiInput
+        type="password"
+        formControlName="password"
+        placeholder="Введите пароль"
+        [autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+      />
       <tui-icon tuiPassword />
     </tui-textfield>
 
-    @if (error()) {
-    <p class="text-sm text-rose-600">{{ error() }}</p>
+    @if (passwordControl.invalid && passwordControl.touched) {
+      @if (passwordControl.hasError('required')) {
+        <p>Введите пароль</p>
+      }
+      @if (passwordControl.hasError('minlength')) {
+        <p>Минимум 6 символов</p>
+      }
     }
 
-    <button size="m" tuiButton type="submit" [disabled]="loading()">
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+
+    <button tuiButton size="m" type="submit" [disabled]="loading()">
       {{ submitLabel() }}
     </button>
 
-    <button size="s" appearance="flat" tuiButton type="button" (click)="toggleMode()">
+    <button tuiButton size="s" appearance="flat" type="button" (click)="toggleMode()">
       {{ mode() === 'register' ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Регистрация' }}
     </button>
   </form>

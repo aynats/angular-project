@@ -1,69 +1,87 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { SupabaseService } from '../supabase.service';
 import { TuiIcon, TuiInput, TuiTextfield, TuiButton } from '@taiga-ui/core';
 import { TuiPassword } from '@taiga-ui/kit';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+
+type Mode = 'login' | 'register';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, TuiTextfield, TuiInput, TuiPassword, TuiIcon, TuiButton],
+  imports: [ReactiveFormsModule, TuiTextfield, TuiInput, TuiPassword, TuiIcon, TuiButton],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent {
-  protected mode = signal<'login' | 'register'>('login');
-  email = signal('');
-  password = signal('');
+  private readonly supabaseService = inject(SupabaseService);
+  private readonly formBuilder = inject(FormBuilder).nonNullable;
+  private readonly router = inject(Router);
 
-  loading = signal(false);
-  error = signal('');
+  protected readonly mode = signal<Mode>('login');
+  protected readonly loading = signal(false);
+  protected readonly error = signal('');
 
-  protected submitLabel = computed(() => {
+  protected readonly form = this.formBuilder.group({
+    email: [
+      '',
+      {
+        validators: [Validators.required, Validators.email],
+      },],
+    password: ['',
+      {
+        validators: [Validators.required, Validators.minLength(6)],
+      },],
+  });
+
+  get emailControl() {
+    return this.form.controls.email;
+  }
+
+  get passwordControl() {
+    return this.form.controls.password;
+  }
+
+  protected readonly submitLabel = computed(() => {
     if (this.loading()) {
       return this.mode() === 'login' ? 'Входим...' : 'Регистрируем...';
     }
     return this.mode() === 'login' ? 'Войти' : 'Зарегистрироваться';
+
   });
 
-  constructor(private supabaseService: SupabaseService) { }
-
   protected toggleMode() {
-    this.mode.update(m => m === 'login' ? 'register' : 'login');
+    this.mode.update(mode => mode === 'login' ? 'register' : 'login');
     this.error.set('');
+    this.form.reset();
   }
 
-  async submit(event: Event) {
-    event.preventDefault();
-    this.error.set('');
-
-    if (!this.email() || !this.password()) {
-      this.error.set('Пожалуйста, заполните все поля.');
+  protected async submit() {
+    if (this.form.invalid || this.form.pending || this.loading()) {
+      this.form.markAllAsTouched();
       return;
     }
 
+    const { email, password } = this.form.getRawValue();
+
     this.loading.set(true);
+    this.error.set('');
 
     try {
-      if (this.mode() === 'login') {
-        const { data, error } = await this.supabaseService.signIn(this.email(), this.password());
-        // ...
-      } else {
-        const data = await this.supabaseService.signUpNewUser(this.email(), this.password());
-        // ...
-      }
-      const { data, error } = await this.supabaseService.signIn(
-        this.email(),
-        this.password()
-      );
+      const result =
+        this.mode() === 'login'
+          ? await this.supabaseService.signIn(email, password)
+          : await this.supabaseService.signUpNewUser(email, password);
 
-      if (error) {
-        // Если Supabase вернул ошибку (неверный пароль и т.д.)
-        this.error.set(error.message);
-      } else if (data.user) {
-        // Если ошибки нет и пользователь получен
-        console.log('Вход!', data.user);
-        // Здесь в будущем мы сделаем редирект на страницу календаря (Router)
+      if (result.error) {
+        const exists = /already registered/i.test(result.error.message);
+        this.error.set(exists ? 'Этот email уже зарегистрирован' : result.error.message);
+        return;
+      }
+
+      if (result.data.user && result.data.session) {
+        this.router.navigate(['/app-not-found']);
       }
     } catch (err: any) {
       this.error.set('Произошла неизвестная ошибка');
