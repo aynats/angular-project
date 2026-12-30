@@ -1,35 +1,35 @@
-import { Injectable } from '@angular/core';
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { Injectable, signal } from '@angular/core';
+import { createClient, Session, SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SupabaseService {
-  private supabase: SupabaseClient;
+  private readonly supabase: SupabaseClient = createClient(
+    environment.supabaseUrl,
+    environment.supabaseKey,
+  );
+
+  private readonly _session = signal<Session | null>(null);
+  readonly session = this._session.asReadonly();
+  readonly ready = signal(false);
 
   constructor() {
-    this.supabase = createClient(environment.supabaseUrl, environment.supabaseKey);
-  }
-
-  async signIn(email: string, password: string) {
-    return await this.supabase.auth.signInWithPassword({
-      email: email,
-      password: password,
+    this.supabase.auth.getSession().then(({ data }) => {
+      this._session.set(data.session);
+      this.ready.set(true);
     });
+    this.supabase.auth.onAuthStateChange((_, s) => this._session.set(s));
   }
 
-  async signUpNewUser(email: string, password: string) {
-    const { data, error } = await this.supabase.auth.signUp({
-      email,
-      password,
-    });
-
-    if (error) {
-      console.error('Ошибка регистрации:', error.message);
-      return null;
-    }
-
-    return data;
+  signIn(email: string, password: string) {
+    return this.supabase.auth.signInWithPassword({ email, password, });
   }
+
+  signUpNewUser(email: string, password: string) {
+    return this.supabase.auth.signUp({ email, password });
+  }
+
+  signOut() { return this.supabase.auth.signOut(); }
 }
