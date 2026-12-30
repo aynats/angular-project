@@ -18,4 +18,18 @@ export class SupabaseService {
       password: password,
     });
   }
+
+  async signUpNewUser(email: string, password: string) {
+    const { data, error } = await this.supabase.auth.signUp({
+      email,
+      password,
+    });
+
+    if (error) {
+      console.error('Ошибка регистрации:', error.message);
+      return null;
+    }
+
+    return data;
+  }
 }

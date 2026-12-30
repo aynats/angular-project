@@ -2,11 +2,11 @@ import { TuiRoot } from '@taiga-ui/core';
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SupabaseService } from './supabase.service';
-import { LoginComponent } from './components/login/login/login.component';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, LoginComponent, TuiRoot],
+  imports: [RouterOutlet, TuiRoot],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
