@@ -5,11 +5,11 @@ import { SupabaseService } from '../../../supabase.service';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule], // Добавили FormsModule
+  imports: [FormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
-export class Login {
+export class LoginComponent {
   email = signal('');
   password = signal('');
 
