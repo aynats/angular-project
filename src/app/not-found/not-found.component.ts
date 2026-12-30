@@ -12,7 +12,7 @@ import { TuiButton } from '@taiga-ui/core';
 export class NotFoundComponent {
   private readonly router = inject(Router);
 
-  protected submit() {
+  protected switch() {
     this.router.navigate(['/']);
   }
 }
