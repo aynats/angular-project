@@ -11,6 +11,7 @@
   "private": true,
   "packageManager": "npm@11.19.1",
   "dependencies": {
+    "@angular/cdk": "^21.0.0",
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
     "@angular/core": "^21.2.0",
@@ -18,6 +19,11 @@
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
     "@supabase/supabase-js": "^2.119.0",
+    "@taiga-ui/addon-mobile": "^5.39.0",
+    "@taiga-ui/cdk": "^5.39.0",
+    "@taiga-ui/core": "^5.39.0",
+    "@taiga-ui/icons": "^5.39.0",
+    "@taiga-ui/kit": "^5.39.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
