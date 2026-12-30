@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SupabaseService } from './supabase.service';
-import { Login } from './components/login/login/login.component';
+import { LoginComponent } from './components/login/login/login.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Login],
+  imports: [RouterOutlet, LoginComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
