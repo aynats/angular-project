@@ -38,4 +38,9 @@ export class SupabaseService {
   //     redirectTo: `${window.location.origin}/update-password`,
   //   });
   // }
+
+  async isLoggedIn(): Promise<boolean> {
+    const { data, error } = await this.supabase.auth.getClaims();
+    return !error && !!data?.claims;
+  }
 }
