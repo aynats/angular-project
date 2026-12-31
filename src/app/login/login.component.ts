@@ -58,6 +58,8 @@ export class LoginComponent {
     this.form.reset();
   }
 
+  // protected openForgotPassword() {  }
+
   protected async submit() {
     if (this.form.invalid || this.form.pending || this.loading()) {
       this.form.markAllAsTouched();

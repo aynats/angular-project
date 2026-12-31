@@ -32,4 +32,10 @@ export class SupabaseService {
   }
 
   signOut() { return this.supabase.auth.signOut(); }
+
+  // resetPassword(email: string) {
+  //   return this.supabase.auth.resetPasswordForEmail(email, {
+  //     redirectTo: `${window.location.origin}/update-password`,
+  //   });
+  // }
 }

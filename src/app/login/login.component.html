@@ -52,6 +52,12 @@
       @if (error()) {
         <p role="alert" class="validation-error">{{ error() }}</p>
       }
+<!-- 
+      @if (mode() === 'login') {
+        <button tuiButton size="s" appearance="flat" type="button" (click)="openForgotPassword()">
+          Забыли пароль?
+        </button>
+      } -->
 
       <button tuiButton class="submit-button" size="m" type="submit" [disabled]="loading()">
         {{ submitLabel() }}
