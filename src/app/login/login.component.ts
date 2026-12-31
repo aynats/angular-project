@@ -4,6 +4,7 @@ import { TuiIcon, TuiInput, TuiTextfield, TuiButton } from '@taiga-ui/core';
 import { TuiPassword } from '@taiga-ui/kit';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { translateAuthError } from './auth-error/auth-error';
 
 type Mode = 'login' | 'register';
 
@@ -75,8 +76,7 @@ export class LoginComponent {
           : await this.supabaseService.signUpNewUser(email, password);
 
       if (result.error) {
-        const exists = /already registered/i.test(result.error.message);
-        this.error.set(exists ? 'Этот email уже зарегистрирован' : result.error.message);
+        this.error.set(translateAuthError(result.error));
         return;
       }
 
