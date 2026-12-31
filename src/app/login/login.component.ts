@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { SupabaseService } from '../supabase.service';
+import { SupabaseService } from '../core/supabase.service';
 import { TuiIcon, TuiInput, TuiTextfield, TuiButton } from '@taiga-ui/core';
 import { TuiPassword } from '@taiga-ui/kit';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -83,7 +83,7 @@ export class LoginComponent {
       }
 
       if (result.data.user && result.data.session) {
-        this.router.navigate(['/app-not-found']);
+        this.router.navigate(['/profile']);
       }
     } catch (err: any) {
       this.error.set('Произошла неизвестная ошибка');
