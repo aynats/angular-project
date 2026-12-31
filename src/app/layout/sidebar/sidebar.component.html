@@ -1,19 +1,19 @@
 <div class="layout">
-  <aside [tuiNavigationAside]="expanded()">
+  <aside class="sidebar" tuiTheme="light" [tuiNavigationAside]="expanded()">
     <header>
-      <button tuiAsideItem iconStart="@tui.menu" type="button" (click)="expanded.set(!expanded())">
+      <button class="sidebar-row" tuiAsideItem iconStart="@tui.menu" type="button" (click)="expanded.set(!expanded())">
         MoodTrack
       </button>
     </header>
 
     @for (item of items; track item.link) {
-      <a tuiAsideItem [iconStart]="item.icon" [routerLink]="item.link">
-        {{ item.label }}
-      </a>
+    <a class="sidebar-row" tuiAsideItem [iconStart]="item.icon" [routerLink]="item.link">
+      {{ item.label }}
+    </a>
     }
 
     <footer>
-      <button tuiAsideItem iconStart="@tui.log-out" type="button" (click)="logout()">
+      <button class="sidebar-row" tuiAsideItem iconStart="@tui.log-out" type="button" (click)="logout()">
         Выйти
       </button>
     </footer>
