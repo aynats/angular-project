@@ -1,0 +1,66 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.heading {
+  margin: 0 0 20px 0;
+  font: var(--tui-typography-heading-h4);
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: var(--tui-radius-m);
+  padding: 16px 20px;
+  background-color: var(--tui-background-base);
+  box-shadow: 0px 0px 2px var(--tui-border-normal);
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  background-color: var(--tui-theme-color);
+  color: var(--tui-background-accent-1-pressed);
+}
+
+.text-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.name {
+  margin: 0;
+  font: var(--tui-typography-heading-h6);
+}
+
+.email {
+  margin: 0;
+  font: var(--tui-typography-body-l);
+  color: var(--tui-text-secondary);
+
+}
+
+.goal {
+  margin: 0;
+  font: var(--tui-typography-body-l);
+  
+}

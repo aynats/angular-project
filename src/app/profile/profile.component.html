@@ -1,15 +1,46 @@
-<h1>Профиль</h1>
-<section>
-  <div tuiAvatar="AI" class="text"></div>
-  <p>Имя пользователя</p>
-  <p>Почта</p>
-  <button>Редактировать данные</button>
-</section>
-<section>
-  <button>Начало недели в календаре: выбор дня недели </button>
-</section>
-<section>
-  <p>Ваша цель в неделю:
-  <p>
-  <p>Цель активна или цель неактивна (берем последние 7 дней, если там есть хотя бы N дней, то активна)</p>
-</section>
+<header class="header">
+  <h1 class="heading">Профиль</h1>
+  <a
+    appearance="flat"
+    size="m"
+    tuiButton
+    type="button"
+    routerLink="/profile/edit"
+  >
+    <tui-icon icon="@tui.square-pen" />
+    Редактировать
+</a>
+</header>
+<div class="wrapper">
+  @if (loading()) {
+  <tui-loader size="xl" textContent="Загружаем профиль" />
+  } @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+  } @else if (data(); as d) {
+  <section class="card">
+    <div class="profile-info">
+      <span [tuiAvatar]="initials()" class="avatar" size="xl"></span>
+      <div class="text-info">
+        <p class="name">{{ shownName() || 'Имя не указано' }}</p>
+        @if (shownName() !== email()) {
+        <p class="email">{{ email() }}</p>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-heading">
+      <tui-icon icon="@tui.goal"/>
+      <p class="name">Мои цели</p>
+    </div>
+    @if (d.goal) {
+      <p class="goal">Вести дневник {{ d.goal.target }} {{ d.goal.target | i18nPlural: daysMap }} в неделю</p>
+      <p>За последние 7 дней: {{ d.entriesLast7Days }}</p>
+      <p>{{ goalReached() ? 'Цель выполнена' : 'Цель ещё не выполнена' }}</p>
+    } @else {
+      <p class="goal">Цель не задана</p>
+    }
+  </section>
+  }
+</div>
