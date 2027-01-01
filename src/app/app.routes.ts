@@ -24,6 +24,11 @@ export const routes: Routes = [
         title: 'Профиль — MoodTrack'
       },
       {
+        path: 'profile/edit',
+        loadComponent: () => import('./profile-edit/profile-edit.component').then(m => m.ProfileEditComponent),
+        title: 'Редактирование профиля — MoodTrack'
+      },
+      {
         path: 'calendar',
         loadComponent: () => import('./calendar/calendar.component').then(m => m.CalendarComponent),
         title: 'Календарь — MoodTrack'
